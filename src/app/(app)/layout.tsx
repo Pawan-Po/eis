@@ -1,6 +1,9 @@
+'use client';
+
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import {
   LayoutDashboard,
   Database,
@@ -26,12 +29,23 @@ import {
 import { AppHeader } from '@/app/components/header';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
+const navItems = [
+  { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
+  { href: '/data-entry', icon: FilePlus2, label: 'Data Entry' },
+  { href: '/data-quality', icon: ShieldCheck, label: 'Data Quality' },
+  { href: '/reports', icon: BarChart3, label: 'Reports & Analytics' },
+  { href: '/integration-status', icon: Plug, label: 'System Integrations' },
+  { href: '/master-data', icon: Database, label: 'Master Data' },
+  { href: '/user-management', icon: Users, label: 'User Management' },
+];
+
 export default function AppLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   const logo = PlaceHolderImages.find(p => p.id === 'bhutan-logo');
+  const pathname = usePathname();
 
   return (
     <SidebarProvider>
@@ -55,48 +69,20 @@ export default function AppLayout({
         </SidebarHeader>
         <SidebarContent>
           <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarMenuButton href="/dashboard" tooltip="Dashboard">
-                <LayoutDashboard />
-                Dashboard
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton href="/data-entry" tooltip="Data Entry">
-                <FilePlus2 />
-                Data Entry
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton href="/data-quality" tooltip="Data Quality">
-                <ShieldCheck />
-                Data Quality
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-             <SidebarMenuItem>
-              <SidebarMenuButton href="/reports" tooltip="Reports & Analytics">
-                <BarChart3 />
-                Reports & Analytics
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-             <SidebarMenuItem>
-              <SidebarMenuButton href="/integration-status" tooltip="System Integrations">
-                <Plug />
-                System Integrations
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton href="/master-data" tooltip="Master Data">
-                <Database />
-                Master Data
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton href="/user-management" tooltip="User Management">
-                <Users />
-                User Management
-              </SidebarMenuButton>
-            </SidebarMenuItem>
+            {navItems.map((item) => (
+              <SidebarMenuItem key={item.href}>
+                <Link href={item.href} passHref>
+                  <SidebarMenuButton
+                    asChild
+                    isActive={pathname === item.href}
+                    tooltip={item.label}
+                  >
+                    <item.icon />
+                    {item.label}
+                  </SidebarMenuButton>
+                </Link>
+              </SidebarMenuItem>
+            ))}
           </SidebarMenu>
         </SidebarContent>
         <SidebarFooter>
